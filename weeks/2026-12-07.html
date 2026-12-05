@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bory">
+<meta name="theme-color" content="#FCFBF9">
+<link rel="apple-touch-icon" href="../icon.png">
+<title>Bory — Week of December 7</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #FCFBF9; color: #1A1A18;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6;
+  font-weight: 400; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 620px; margin: 0 auto; padding: 40px 22px 80px; }
+
+/* ---- header ---- */
+.mast {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 2.4px;
+  color: #8C8880; margin: 0 0 26px;
+}
+h1 {
+  font-size: 30px; font-weight: 500; letter-spacing: -0.4px;
+  line-height: 1.2; margin: 0 0 14px;
+}
+.opening { color: #1A1A18; margin: 0; max-width: 52ch; }
+.meta {
+  font-size: 13px; color: #8C8880; margin: 18px 0 0;
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+.meta b { font-weight: 500; color: #1A1A18; }
+
+details.prep { margin: 26px 0 0; border-top: 1px solid #E6E3DD; }
+details.prep summary {
+  cursor: pointer; list-style: none; padding: 14px 0;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px;
+  color: #8C8880;
+}
+details.prep summary::-webkit-details-marker { display: none; }
+details.prep summary::after { content: " +"; color: #B4B0A8; }
+details.prep[open] summary::after { content: " \2212"; }
+details.prep ol { margin: 0 0 20px; padding-left: 20px; color: #1A1A18; }
+details.prep li { margin-bottom: 8px; }
+
+/* ---- tabs ---- */
+nav.tabs {
+  position: sticky; top: 0; z-index: 10; background: #FCFBF9;
+  display: flex; gap: 2px; margin: 30px 0 0;
+  border-bottom: 1px solid #E6E3DD;
+}
+nav.tabs button {
+  flex: 1; appearance: none; background: none; border: 0;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-family: inherit; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 1.4px; color: #8C8880; cursor: pointer;
+  padding: 15px 2px 12px; min-height: 46px;
+}
+nav.tabs button[aria-selected="true"] {
+  color: #1A1A18; border-bottom-color: #55684F;
+}
+section[role="tabpanel"] { padding-top: 30px; }
+section[hidden] { display: none; }
+
+/* ---- groceries ---- */
+.count {
+  font-size: 12px; color: #8C8880; display: flex;
+  justify-content: space-between; align-items: baseline;
+  padding-bottom: 14px; border-bottom: 1px solid #E6E3DD;
+}
+.count button {
+  appearance: none; background: none; border: 0; padding: 4px 0;
+  font-family: inherit; font-size: 12px; color: #8C8880;
+  cursor: pointer; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: #E6E3DD;
+}
+.count button:hover { color: #1A1A18; }
+.sec {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px;
+  color: #55684F; margin: 32px 0 4px;
+}
+label.row {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 13px 0; border-bottom: 1px solid #E6E3DD; cursor: pointer;
+}
+label.row input {
+  appearance: none; flex: 0 0 auto; width: 19px; height: 19px;
+  margin: 3px 0 0; border: 1.5px solid #B4B0A8; border-radius: 2px;
+  background: transparent; cursor: pointer; position: relative;
+}
+label.row input:checked { background: #55684F; border-color: #55684F; }
+label.row input:checked::after {
+  content: ""; position: absolute; left: 5.5px; top: 1.5px;
+  width: 4px; height: 9px; border: solid #fff;
+  border-width: 0 1.75px 1.75px 0; transform: rotate(45deg);
+}
+.txt { flex: 1 1 auto; min-width: 0; }
+.item { display: block; }
+.amt { display: block; font-size: 13.5px; color: #8C8880; }
+.note { display: block; font-size: 12.5px; color: #B4B0A8; font-style: italic; }
+.price {
+  flex: 0 0 auto; font-size: 13.5px; color: #8C8880;
+  font-variant-numeric: tabular-nums; padding-top: 1px;
+}
+label.row.done .item, label.row.done .amt, label.row.done .price {
+  color: #B4B0A8; text-decoration: line-through;
+  text-decoration-color: #B4B0A8;
+}
+label.row.done .note { opacity: .55; }
+
+.totals { margin-top: 36px; border-top: 1.5px solid #1A1A18; padding-top: 4px; }
+.totals div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid #E6E3DD; font-size: 14px;
+}
+.totals div:last-child { border-bottom: 0; font-weight: 500; color: #1A1A18; }
+.totals span:first-child { color: #8C8880; }
+.totals span:last-child { font-variant-numeric: tabular-nums; }
+.totals div:last-child span { color: #1A1A18; }
+
+/* ---- recipes ---- */
+h2 { font-size: 23px; font-weight: 500; letter-spacing: -0.3px; margin: 0 0 8px; line-height: 1.25; }
+.rmeta {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 1.3px;
+  color: #8C8880; margin: 0 0 30px;
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+h3 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px;
+  color: #55684F; font-weight: 400; margin: 34px 0 2px;
+}
+ul.ing { list-style: none; padding: 0; margin: 0; }
+ul.ing li { padding: 10px 0; border-bottom: 1px solid #E6E3DD; }
+ol.method { padding-left: 22px; margin: 8px 0 0; }
+ol.method li { padding: 7px 0; }
+ol.method li::marker { color: #B4B0A8; font-size: 13px; }
+.notes {
+  margin: 30px 0 0; padding: 18px 0 0; border-top: 1px solid #E6E3DD;
+  font-size: 14px; color: #8C8880;
+}
+.notes b { color: #1A1A18; font-weight: 500; }
+.empty { color: #8C8880; font-style: italic; }
+
+/* ---- footer / archive ---- */
+.foot {
+  margin-top: 60px; padding-top: 16px; border-top: 1px solid #E6E3DD;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+}
+.foot a { color: #8C8880; text-decoration: none; border-bottom: 1px solid #E6E3DD; }
+.foot a:hover { color: #1A1A18; }
+.week { padding: 20px 0; border-bottom: 1px solid #E6E3DD; }
+.week a { font-size: 19px; color: #1A1A18; text-decoration: none; font-weight: 500; }
+.week a:hover { color: #55684F; }
+.week p { margin: 5px 0 0; color: #8C8880; font-size: 14.5px; }
+
+@media (max-width: 480px) {
+  .wrap { padding: 30px 17px 70px; }
+  h1 { font-size: 26px; }
+  nav.tabs button { font-size: 10px; letter-spacing: 1px; }
+  .price { font-size: 13px; }
+}
+</style>
+</head><body data-week="2026-12-07"><div class="wrap">
+
+<p class="mast">Meal prep</p>
+<h1>Week of December 7</h1>
+<p class="opening">Carrot cake oats, rajma over brown rice, and a butternut and chickpea tagine — the first week since October to put winter squash on the board, and it earns the slot: butternut stores for months past its autumn peak and is still 1.54 a pound, while the storage carrots grated into the breakfast are at their cheapest and sweetest of the year. The three stay well clear of each other: rolled oats, brown rice and bulgur for the grains, and the two pulses are from different genera outright — kidney (Phaseolus vulgaris) at lunch, chickpea (Cicer arietinum) at dinner — so the near-collision flagged in November does not arise. Protein lands at 143g a day against the 140g target: 84g across the three meals, plus the 40g shake and about 19g of Greek yogurt with dinner. The most expensive line of the week is the butternut squash at 4.54, and nothing had to be cut — the recipe till came in at 48.27 against the 55 ceiling, 6.73 of margin. Two things were deliberately left off: milk, because the Greek yogurt and a splash of water loosen the oats without it, and any cheese at all, which makes this the fourth no-cheese week on record. The one expensive-aisle allowance went to bulgur at 2.42, the cheapest allowance available.</p>
+<p class="meta"><span>Protein <b>143g/day</b></span><span>Fibre <b>47g/day</b></span><span>Till <b>$48.27</b></span><span>Recurring <b>$35.87</b></span></p>
+<details class="prep"><summary>Prep order</summary><ol>
+<li>The night before: put the chickpeas and the kidney beans to soak in two separate bowls, covered well with cold water. Both need a full overnight soak and this is the only step that cannot be absorbed into prep day.</li>
+<li>Prep day, first move: drain both pulses, start the kidney beans on the stovetop (60 to 75 minutes) and the chickpeas alongside (50 to 60 minutes), and put the brown rice in the rice cooker. All three are passive from here.</li>
+<li>While they cook: peel, seed and cube the butternut and get it into a hot oven; grate the carrots and assemble the six oat jars; then fry the tomato paste dark for the tagine and build the rajma masala.</li>
+<li>Last twenty minutes: pour boiling water over the bulgur and let it stand covered, finish the tagine around the roasted squash, and simmer the rajma down to a thick gravy. Total active time: about 1h45.</li>
+</ol></details>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="groceries" aria-selected="false" aria-controls="panel-groceries">Groceries</button>
+<button role="tab" data-tab="breakfast" aria-selected="false" aria-controls="panel-breakfast">Breakfast</button>
+<button role="tab" data-tab="lunch" aria-selected="false" aria-controls="panel-lunch">Lunch</button>
+<button role="tab" data-tab="dinner" aria-selected="false" aria-controls="panel-dinner">Dinner</button>
+</nav>
+<section role="tabpanel" id="panel-groceries" hidden>
+<div class="count"><span id="count"></span><button id="reset" type="button">Uncheck all</button></div>
+<p class="sec">Produce</p>
+<label class="row"><input type="checkbox" value="produce-butternut-squash"><span class="txt"><span class="item">Butternut squash</span><span class="amt">1 whole, about 3 lb (1.4kg)</span><span class="note">Most expensive line of the week. Listed out of stock the last time it was checked — if the shelf is empty, two large sweet potatoes do the job</span></span><span class="price">$4.54</span></label>
+<label class="row"><input type="checkbox" value="produce-carrots"><span class="txt"><span class="item">Carrots</span><span class="amt">1 bag, 2 lb (900g)</span><span class="note">About 150g grated into the oats, the rest keeps</span></span><span class="price">$2.20</span></label>
+<label class="row"><input type="checkbox" value="produce-yellow-onion"><span class="txt"><span class="item">Yellow onion</span><span class="amt">4 loose, about 2 lb (900g)</span><span class="note">Two into each main; loose beats the 3 lb bag at $3.50</span></span><span class="price">$3.52</span></label>
+<label class="row"><input type="checkbox" value="produce-jalape-os"><span class="txt"><span class="item">Jalapeños</span><span class="amt">2</span><span class="note">Seeds in — eleventh straight week as the fresh heat source</span></span><span class="price">$0.98</span></label>
+<label class="row"><input type="checkbox" value="produce-garlic"><span class="txt"><span class="item">Garlic</span><span class="amt">1 head</span><span class="note">One head covers both mains</span></span><span class="price">$0.90</span></label>
+<label class="row"><input type="checkbox" value="produce-fresh-ginger-root"><span class="txt"><span class="item">Fresh ginger root</span><span class="amt">1 small piece, about 2 oz (60g)</span><span class="note">Smallest piece sold; the rajma takes most of it, a little goes into the tagine</span></span><span class="price">$0.99</span></label>
+<label class="row"><input type="checkbox" value="produce-cilantro"><span class="txt"><span class="item">Cilantro</span><span class="amt">1 bunch</span><span class="note">The week&#x27;s one soft-herb bunch, over the rajma</span></span><span class="price">$1.00</span></label>
+<p class="sec">Pantry</p>
+<label class="row"><input type="checkbox" value="pantry-chickpeas-dried"><span class="txt"><span class="item">Chickpeas, dried</span><span class="amt">2 bags, 1 lb each (454g each)</span><span class="note">660g at 110g dry a serving, 248g spare. Raised from the usual 75g because bulgur alone does not carry this dinner to 27g</span></span><span class="price">$3.60</span></label>
+<label class="row"><input type="checkbox" value="pantry-kidney-beans-dried"><span class="txt"><span class="item">Kidney beans, dried</span><span class="amt">2 bags, 1 lb each (454g each)</span><span class="note">570g at 95g dry a serving — the lean-pulse-over-rice portion, 338g spare</span></span><span class="price">$3.00</span></label>
+<label class="row"><input type="checkbox" value="pantry-bulgur-wheat-bettergoods"><span class="txt"><span class="item">Bulgur wheat, bettergoods</span><span class="amt">1 box, 12 oz (340g)</span><span class="note">The week&#x27;s one expensive-aisle item, and the cheapest one available. Stands in for couscous at $5.29</span></span><span class="price">$2.42</span></label>
+<label class="row"><input type="checkbox" value="pantry-rolled-oats-great-value-old-fashioned"><span class="txt"><span class="item">Rolled oats, Great Value old fashioned</span><span class="amt">1 tub, 42 oz (1.19kg)</span><span class="note">Check pantry — the Nov 30 tub should have about 890g left, which covers this week&#x27;s 300g. Priced in full on the till anyway</span></span><span class="price">$4.18</span></label>
+<label class="row"><input type="checkbox" value="pantry-brown-rice-great-value"><span class="txt"><span class="item">Brown rice, Great Value</span><span class="amt">1 bag, 2 lb (908g)</span><span class="note">Check pantry — Nov 30 bought a bag and drew 300g, so about 608g should be there. If it is, that is $2.50 back</span></span><span class="price">$2.50</span></label>
+<label class="row"><input type="checkbox" value="pantry-crushed-tomatoes"><span class="txt"><span class="item">Crushed tomatoes</span><span class="amt">2 cans, 15 oz each (425g each)</span><span class="note">Canned, because the rajma gravy is simmered rather than raw</span></span><span class="price">$2.40</span></label>
+<label class="row"><input type="checkbox" value="pantry-tomato-paste"><span class="txt"><span class="item">Tomato paste</span><span class="amt">1 can, 6 oz (170g)</span><span class="note">Fried dark with garlic and cayenne — the standing harissa substitute, $0.90 against $11 and up</span></span><span class="price">$0.90</span></label>
+<label class="row"><input type="checkbox" value="pantry-raisins-sun-dried-great-value"><span class="txt"><span class="item">Raisins, sun-dried, Great Value</span><span class="amt">1 carton, 12 oz (340g)</span><span class="note">One carton does two jobs: 120g into the oats, about 100g into the tagine in place of dried apricots</span></span><span class="price">$2.86</span></label>
+<label class="row"><input type="checkbox" value="pantry-brown-sugar-light-great-value"><span class="txt"><span class="item">Brown sugar, light, Great Value</span><span class="amt">1 bag, 32 oz (907g)</span><span class="note">Check pantry — the Oct 12 bag has many weeks left. The reason no honey is needed, which keeps the expensive-aisle slot for the bulgur</span></span><span class="price">$1.98</span></label>
+<label class="row"><input type="checkbox" value="pantry-vegetable-oil-great-value"><span class="txt"><span class="item">Vegetable oil, Great Value</span><span class="amt">1 bottle, 48 fl oz (1.42L)</span><span class="note">Check pantry — about 120ml used. Priced in full on the till</span></span><span class="price">$3.74</span></label>
+<p class="sec">Dairy</p>
+<label class="row"><input type="checkbox" value="dairy-greek-yogurt-plain-great-value"><span class="txt"><span class="item">Greek yogurt, plain, Great Value</span><span class="amt">2 tubs, 32 oz each (907g each)</span><span class="note">The standard oats-week split — 720g into the six jars, the rest is the daily spoonful with dinner</span></span><span class="price">$6.56</span></label>
+<p class="sec">Spices</p>
+<label class="row"><input type="checkbox" value="spices-no-new-spices-this-week"><span class="txt"><span class="item">No new spices this week</span><span class="amt">—</span><span class="note">Garam masala and the tagine blend are both mixed from owned cumin, cinnamon, turmeric, cayenne, smoked paprika and chili powder. Ground coriander is simply left out</span></span><span class="price">$0.00</span></label>
+<p class="sec">Staples</p>
+<label class="row"><input type="checkbox" value="staples-bananas"><span class="txt"><span class="item">Bananas</span><span class="amt">1 bunch</span></span><span class="price">$1.50</span></label>
+<label class="row"><input type="checkbox" value="staples-bagels"><span class="txt"><span class="item">Bagels</span><span class="amt">6 pack</span></span><span class="price">$3.00</span></label>
+<label class="row"><input type="checkbox" value="staples-cream-cheese"><span class="txt"><span class="item">Cream cheese</span><span class="amt">8 oz (225g)</span></span><span class="price">$2.50</span></label>
+<label class="row"><input type="checkbox" value="staples-pineapple-juice"><span class="txt"><span class="item">Pineapple juice</span><span class="amt">46 fl oz (1.36L)</span></span><span class="price">$3.00</span></label>
+<label class="row"><input type="checkbox" value="staples-cranberry-juice"><span class="txt"><span class="item">Cranberry juice</span><span class="amt">64 fl oz (1.89L)</span></span><span class="price">$3.50</span></label>
+<div class="totals">
+<div><span>Recipe ingredients — till</span><span>$48.27</span></div>
+<div><span>Recipe ingredients — recurring</span><span>$35.87</span></div>
+<div><span>Standing staples</span><span>$13.50</span></div>
+<div><span>Combined weekly — till</span><span>$61.77</span></div>
+</div>
+</section>
+<section role="tabpanel" id="panel-breakfast" hidden>
+<h2>Carrot Cake Overnight Oats</h2>
+<p class="rmeta"><span>6 servings</span><span>15 min active</span><span>29g protein</span><span>7g fibre</span><span>American</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Rolled oats, 1 2/3 cups (300g)</li>
+<li>Plain Greek yogurt, 3 cups (720g)</li>
+<li>Protein powder, 3 scoops (90g) — from the tub you already own</li>
+<li>Carrots, grated, about 1 1/3 cups (150g)</li>
+<li>Raisins, 3/4 cup (120g)</li>
+<li>Brown sugar, light, 4 tbsp (50g)</li>
+<li>Ground cinnamon, 2 tsp</li>
+<li>Ground nutmeg or allspice, a pinch — optional, skip it rather than buy a jar</li>
+<li>Water, about 2 cups (480ml), to loosen</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Grate the carrots on the coarse side of a box grater. You want about 150g, which is roughly two medium carrots, and the coarse shred matters — grated fine, the carrot turns to mush by day three.</li>
+<li>In a large bowl, stir the protein powder into the Greek yogurt first, on its own, until there are no dry pockets left. Adding the powder after the oats is how you end up with chalky lumps that never disperse.</li>
+<li>Add the oats, grated carrot, raisins, brown sugar and cinnamon to the bowl and stir until everything is evenly coated.</li>
+<li>Pour in the water a splash at a time, stirring, until the mixture is loose enough to fall slowly off the spoon. It will tighten considerably overnight as the oats and raisins drink, so err on the slack side.</li>
+<li>Divide between six jars or containers, seal, and refrigerate at least eight hours before the first one is eaten.</li>
+</ol>
+<p class="notes">29g protein and 7g fibre a serving. Holds all 6 days in the fridge and is eaten cold straight from the jar — no day-of step at all. The raisins plump as the week goes on and the carrot sweetens, so the later jars taste more like the cake than the early ones. If a jar looks tight by day four, stir in a tablespoon of water.</p>
+</section>
+<section role="tabpanel" id="panel-lunch" hidden>
+<h2>Rajma with Jeera Rice</h2>
+<p class="rmeta"><span>6 servings</span><span>35 min active, plus an overnight soak and a 60–75 min simmer</span><span>27g protein</span><span>19g fibre</span><span>Indian</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Kidney beans, dried, 1 1/4 lb (570g) — soaked overnight</li>
+<li>Brown rice, 1 1/2 cups (300g)</li>
+<li>Crushed tomatoes, 2 cans, 15 oz each (425g each)</li>
+<li>Yellow onion, 2 medium, finely chopped</li>
+<li>Garlic, 5 cloves, minced</li>
+<li>Fresh ginger, 2 tbsp (30g), minced</li>
+<li>Jalapeños, 2, sliced with the seeds in</li>
+<li>Cilantro, 1 bunch, chopped</li>
+<li>Vegetable oil, 3 tbsp (45ml)</li>
+<li>Ground cumin, 2 tbsp — 1 tbsp whole seeds for the rice if you have them</li>
+<li>Ground turmeric, 1 tsp</li>
+<li>Chili powder, 2 tsp</li>
+<li>Ground cinnamon, 1/2 tsp</li>
+<li>Cayenne, 1 tsp, or more</li>
+<li>Salt, to taste</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Drain the soaked kidney beans, cover them with fresh water by two inches in a large pot, bring to a hard boil for ten minutes, then lower to a simmer and cook 60 to 75 minutes until a bean crushes easily against the side of the pot. Do not salt them until they are soft. Keep the cooking liquid.</li>
+<li>Put the brown rice in the rice cooker with 3 cups of water and a teaspoon of cumin seeds or ground cumin, and leave it. This is your jeera rice and it needs no attention.</li>
+<li>While the beans cook, heat the oil in a wide pan and fry the chopped onion over medium heat for a good twelve minutes, until it is genuinely browned at the edges rather than merely soft. This is where the depth of a rajma comes from and it cannot be hurried.</li>
+<li>Add the garlic, ginger and sliced jalapeños and fry two minutes more, then add the cumin, turmeric, chili powder, cinnamon and cayenne and stir for thirty seconds until they smell toasted.</li>
+<li>Tip in both cans of crushed tomatoes, season with salt, and cook down for fifteen minutes until the mixture darkens and oil starts to separate at the edges.</li>
+<li>Add the cooked beans with about two cups of their liquid and simmer twenty minutes, mashing roughly a quarter of the beans against the pot with the back of a spoon to thicken the gravy. Taste for salt and heat, and add more cayenne now if you want it fiercer.</li>
+<li>Stir half the cilantro through off the heat. Portion the rice and gravy into six containers, keeping the rest of the cilantro in a separate bag.</li>
+</ol>
+<p class="notes">27g protein and 19g fibre a serving — the beans sit at 95g dry because brown rice carries only about 4.5g of protein and cannot do a bulgur&#x27;s job. Holds all 6 days and improves for the first three as the gravy thickens. Microwave 2.5 minutes with a stir halfway, then scatter the fresh cilantro on after reheating rather than before. The heat will climb noticeably by day four as the capsaicin settles in, so build to hot rather than to maximum.</p>
+</section>
+<section role="tabpanel" id="panel-dinner" hidden>
+<h2>Butternut and Chickpea Tagine with Bulgur</h2>
+<p class="rmeta"><span>6 servings</span><span>40 min active, plus an overnight soak and a 50–60 min simmer</span><span>28g protein</span><span>21g fibre</span><span>Moroccan</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Chickpeas, dried, 1 1/2 lb (660g) — soaked overnight</li>
+<li>Bulgur wheat, 1 2/3 cups (300g)</li>
+<li>Butternut squash, 1 whole, about 3 lb (1.4kg), peeled and cubed — about 900g prepared</li>
+<li>Raisins, 2/3 cup (100g)</li>
+<li>Tomato paste, 1 can, 6 oz (170g)</li>
+<li>Yellow onion, 2 medium, chopped</li>
+<li>Garlic, 4 cloves, minced</li>
+<li>Fresh ginger, 1 tbsp (15g), minced</li>
+<li>Vegetable oil, 4 tbsp (60ml)</li>
+<li>Ground cumin, 1 tbsp</li>
+<li>Ground cinnamon, 1 1/2 tsp</li>
+<li>Ground turmeric, 1 tsp</li>
+<li>Smoked paprika, 2 tsp</li>
+<li>Cayenne, 1 1/2 tsp, or more</li>
+<li>Salt, to taste</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Drain the soaked chickpeas, cover with fresh water by two inches and simmer 50 to 60 minutes until tender but not collapsing. Salt them only once they are soft, and keep about three cups of the cooking liquid.</li>
+<li>Heat the oven to 425°F (220°C). Peel, seed and cube the butternut into 1-inch pieces, toss with two tablespoons of the oil and salt, spread on a tray and roast 25 to 30 minutes until browned at the edges. Roasting rather than stewing the squash is what keeps it from turning to purée by day three.</li>
+<li>In a large pot, heat the remaining oil and fry the onion for ten minutes until browned, then add the garlic and ginger for two minutes more.</li>
+<li>Add the whole can of tomato paste and fry it hard for four or five minutes, stirring constantly, until it darkens from red to brick and smells sweet rather than sharp. This, with the garlic and cayenne, is standing in for harissa and does most of its job.</li>
+<li>Add the cumin, cinnamon, turmeric, smoked paprika and cayenne and stir for thirty seconds, then add the drained chickpeas, the raisins and about two cups of the chickpea liquid. Simmer twenty minutes until the sauce is thick enough to coat a spoon.</li>
+<li>Fold the roasted squash in gently at the very end so the cubes stay whole. Taste for salt and heat.</li>
+<li>For the bulgur: put it in a bowl, pour over 2 1/2 cups of boiling water and a good pinch of salt, cover with a plate and leave fifteen minutes, then fork it through. Portion the bulgur and tagine into six containers, side by side rather than mixed.</li>
+</ol>
+<p class="notes">28g protein and 21g fibre a serving. The chickpeas are at 110g dry rather than the usual 75g, because bulgur carries about 6g and this dinner has no cheese, egg or sauce topping it up — the whole plate has to come from the pulse and the grain. Holds all 6 days; the squash softens but keeps its shape because it was roasted first. Microwave 3 minutes covered, stirring once at halfway, and add a splash of water if the bulgur has dried at the edges. No day-of step. Ground coriander is the one orthodox spice missing here and it was left out rather than bought — the cinnamon and cumin carry the warmth.</p>
+</section>
+<div class="foot"><a href="../archive.html">Past weeks</a></div>
+</div><script>
+(function () {
+  var KEY = document.body.dataset.week;
+  var tabs = [].slice.call(document.querySelectorAll('nav.tabs button'));
+  var panels = [].slice.call(document.querySelectorAll('section[role=tabpanel]'));
+
+  var nav = document.querySelector('nav.tabs');
+
+  function show(name, fromClick) {
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(t.dataset.tab === name));
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    if (fromClick) {
+      if (history.replaceState) history.replaceState(null, '', '#' + name);
+      // Park the tab bar at the top rather than jumping to the page top —
+      // otherwise every tab switch means scrolling past the header again.
+      nav.scrollIntoView({ block: 'start' });
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.dataset.tab, true); });
+  });
+
+  // --- grocery ticks, remembered per week ---
+  var boxes = [].slice.call(document.querySelectorAll('label.row input'));
+  var counter = document.getElementById('count');
+
+  function store(k, v) {
+    try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }
+    catch (e) { /* private mode: ticks work, they just don't persist */ }
+  }
+  function load(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function tally() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    if (counter) {
+      counter.textContent = n + ' of ' + boxes.length +
+        (n === boxes.length && boxes.length ? ' — done' : ' picked up');
+    }
+  }
+  boxes.forEach(function (b) {
+    var k = 'bory:' + KEY + ':' + b.value;
+    if (load(k) === '1') { b.checked = true; }
+    b.closest('label').classList.toggle('done', b.checked);
+    b.addEventListener('change', function () {
+      b.closest('label').classList.toggle('done', b.checked);
+      store(k, b.checked ? '1' : null);
+      tally();
+    });
+  });
+  tally();
+
+  var reset = document.getElementById('reset');
+  if (reset) reset.addEventListener('click', function () {
+    boxes.forEach(function (b) {
+      b.checked = false;
+      b.closest('label').classList.remove('done');
+      store('bory:' + KEY + ':' + b.value, null);
+    });
+    tally();
+  });
+
+  var initial = (location.hash || '').replace('#', '');
+  show(tabs.some(function (t) { return t.dataset.tab === initial; })
+       ? initial : 'groceries', false);
+})();
+</script></body></html>
