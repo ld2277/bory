@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bory">
+<meta name="theme-color" content="#FCFBF9">
+<link rel="apple-touch-icon" href="../icon.png">
+<title>Bory — Week of December 14</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #FCFBF9; color: #1A1A18;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6;
+  font-weight: 400; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 620px; margin: 0 auto; padding: 40px 22px 80px; }
+
+/* ---- header ---- */
+.mast {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 2.4px;
+  color: #8C8880; margin: 0 0 26px;
+}
+h1 {
+  font-size: 30px; font-weight: 500; letter-spacing: -0.4px;
+  line-height: 1.2; margin: 0 0 14px;
+}
+.opening { color: #1A1A18; margin: 0; max-width: 52ch; }
+.meta {
+  font-size: 13px; color: #8C8880; margin: 18px 0 0;
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+.meta b { font-weight: 500; color: #1A1A18; }
+
+details.prep { margin: 26px 0 0; border-top: 1px solid #E6E3DD; }
+details.prep summary {
+  cursor: pointer; list-style: none; padding: 14px 0;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px;
+  color: #8C8880;
+}
+details.prep summary::-webkit-details-marker { display: none; }
+details.prep summary::after { content: " +"; color: #B4B0A8; }
+details.prep[open] summary::after { content: " \2212"; }
+details.prep ol { margin: 0 0 20px; padding-left: 20px; color: #1A1A18; }
+details.prep li { margin-bottom: 8px; }
+
+/* ---- tabs ---- */
+nav.tabs {
+  position: sticky; top: 0; z-index: 10; background: #FCFBF9;
+  display: flex; gap: 2px; margin: 30px 0 0;
+  border-bottom: 1px solid #E6E3DD;
+}
+nav.tabs button {
+  flex: 1; appearance: none; background: none; border: 0;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-family: inherit; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 1.4px; color: #8C8880; cursor: pointer;
+  padding: 15px 2px 12px; min-height: 46px;
+}
+nav.tabs button[aria-selected="true"] {
+  color: #1A1A18; border-bottom-color: #55684F;
+}
+section[role="tabpanel"] { padding-top: 30px; }
+section[hidden] { display: none; }
+
+/* ---- groceries ---- */
+.count {
+  font-size: 12px; color: #8C8880; display: flex;
+  justify-content: space-between; align-items: baseline;
+  padding-bottom: 14px; border-bottom: 1px solid #E6E3DD;
+}
+.count button {
+  appearance: none; background: none; border: 0; padding: 4px 0;
+  font-family: inherit; font-size: 12px; color: #8C8880;
+  cursor: pointer; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: #E6E3DD;
+}
+.count button:hover { color: #1A1A18; }
+.sec {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px;
+  color: #55684F; margin: 32px 0 4px;
+}
+label.row {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 13px 0; border-bottom: 1px solid #E6E3DD; cursor: pointer;
+}
+label.row input {
+  appearance: none; flex: 0 0 auto; width: 19px; height: 19px;
+  margin: 3px 0 0; border: 1.5px solid #B4B0A8; border-radius: 2px;
+  background: transparent; cursor: pointer; position: relative;
+}
+label.row input:checked { background: #55684F; border-color: #55684F; }
+label.row input:checked::after {
+  content: ""; position: absolute; left: 5.5px; top: 1.5px;
+  width: 4px; height: 9px; border: solid #fff;
+  border-width: 0 1.75px 1.75px 0; transform: rotate(45deg);
+}
+.txt { flex: 1 1 auto; min-width: 0; }
+.item { display: block; }
+.amt { display: block; font-size: 13.5px; color: #8C8880; }
+.note { display: block; font-size: 12.5px; color: #B4B0A8; font-style: italic; }
+.price {
+  flex: 0 0 auto; font-size: 13.5px; color: #8C8880;
+  font-variant-numeric: tabular-nums; padding-top: 1px;
+}
+label.row.done .item, label.row.done .amt, label.row.done .price {
+  color: #B4B0A8; text-decoration: line-through;
+  text-decoration-color: #B4B0A8;
+}
+label.row.done .note { opacity: .55; }
+
+.totals { margin-top: 36px; border-top: 1.5px solid #1A1A18; padding-top: 4px; }
+.totals div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid #E6E3DD; font-size: 14px;
+}
+.totals div:last-child { border-bottom: 0; font-weight: 500; color: #1A1A18; }
+.totals span:first-child { color: #8C8880; }
+.totals span:last-child { font-variant-numeric: tabular-nums; }
+.totals div:last-child span { color: #1A1A18; }
+
+/* ---- recipes ---- */
+h2 { font-size: 23px; font-weight: 500; letter-spacing: -0.3px; margin: 0 0 8px; line-height: 1.25; }
+.rmeta {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 1.3px;
+  color: #8C8880; margin: 0 0 30px;
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+h3 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px;
+  color: #55684F; font-weight: 400; margin: 34px 0 2px;
+}
+ul.ing { list-style: none; padding: 0; margin: 0; }
+ul.ing li { padding: 10px 0; border-bottom: 1px solid #E6E3DD; }
+ol.method { padding-left: 22px; margin: 8px 0 0; }
+ol.method li { padding: 7px 0; }
+ol.method li::marker { color: #B4B0A8; font-size: 13px; }
+.notes {
+  margin: 30px 0 0; padding: 18px 0 0; border-top: 1px solid #E6E3DD;
+  font-size: 14px; color: #8C8880;
+}
+.notes b { color: #1A1A18; font-weight: 500; }
+.empty { color: #8C8880; font-style: italic; }
+
+/* ---- footer / archive ---- */
+.foot {
+  margin-top: 60px; padding-top: 16px; border-top: 1px solid #E6E3DD;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+}
+.foot a { color: #8C8880; text-decoration: none; border-bottom: 1px solid #E6E3DD; }
+.foot a:hover { color: #1A1A18; }
+.week { padding: 20px 0; border-bottom: 1px solid #E6E3DD; }
+.week a { font-size: 19px; color: #1A1A18; text-decoration: none; font-weight: 500; }
+.week a:hover { color: #55684F; }
+.week p { margin: 5px 0 0; color: #8C8880; font-size: 14.5px; }
+
+@media (max-width: 480px) {
+  .wrap { padding: 30px 17px 70px; }
+  h1 { font-size: 26px; }
+  nav.tabs button { font-size: 10px; letter-spacing: 1px; }
+  .price { font-size: 13px; }
+}
+</style>
+</head><body data-week="2026-12-14"><div class="wrap">
+
+<p class="mast">Meal prep</p>
+<h1>Week of December 14</h1>
+<p class="opening">Three winter dishes built out of dried pulses and storage vegetables: cinnamon roll overnight oats, a Greek gigantes plaki with a feta accent for lunch, and misir wot — Ethiopian red lentils with cabbage and carrot — over brown rice for dinner. Mid-December in the Northeast is cabbage, carrot, onion and canned tomato season, and all three mains lean on exactly that, which is why produce comes in at $14.39 against the $22.00 cap. Nothing overlaps: oats, no grain at all, and brown rice; dairy, Phaseolus lunatus and Lens culinaris; American, Greek and Ethiopian. Protein runs 29g at breakfast, 27g at lunch and 30g at dinner, which is 86g from the meals plus the 40g shake and the 19g of dinner yogurt — 145g a day against the 140g target. The week spends nothing from the expensive aisle: honey for banana-and-honey oats was the alternative at $4.50 unverified, and the owned brown sugar does the same job for nothing new.</p>
+<p class="meta"><span>Protein <b>145g/day</b></span><span>Fibre <b>41g/day</b></span><span>Till <b>$49.01</b></span><span>Recurring <b>$36.61</b></span></p>
+<details class="prep"><summary>Prep order</summary><ol>
+<li>The night before: cover 1 1/2 lb (660g) of dried lima beans with plenty of cold water and leave them on the counter. Nothing else needs doing tonight.</li>
+<li>Rice cooker on first with 2 cups (360g) of brown rice and 4 cups (950ml) of water, and leave it alone for the next 45 minutes.</li>
+<li>Drain the limas into a big pot with fresh water and simmer them 40 to 50 minutes until just tender but not split, then drain and keep a mug of the cooking liquor. While that pot runs, dice all four onions, mince the garlic and ginger, shred half the cabbage, dice two carrots and slice the jalapenos.</li>
+<li>Start the misir wot on a second burner as soon as the onions are cut — it wants 25 minutes of quiet simmering and it will hold happily while the oven does the gigantes. Fry the gigantes onion base, fry its tomato paste dark, fold in the drained limas and the crushed tomatoes, and put the dish into a 375F (190C) oven for 50 to 60 minutes.</li>
+<li>While both are cooking, build the six oat jars: oats, yogurt, protein powder, water, brown sugar, cinnamon and salt, lids on, into the fridge. Total active time: about 1h45, with the oven and the rice cooker doing the rest.</li>
+</ol></details>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="groceries" aria-selected="false" aria-controls="panel-groceries">Groceries</button>
+<button role="tab" data-tab="breakfast" aria-selected="false" aria-controls="panel-breakfast">Breakfast</button>
+<button role="tab" data-tab="lunch" aria-selected="false" aria-controls="panel-lunch">Lunch</button>
+<button role="tab" data-tab="dinner" aria-selected="false" aria-controls="panel-dinner">Dinner</button>
+</nav>
+<section role="tabpanel" id="panel-groceries" hidden>
+<div class="count"><span id="count"></span><button id="reset" type="button">Uncheck all</button></div>
+<p class="sec">Produce</p>
+<label class="row"><input type="checkbox" value="produce-yellow-onion"><span class="txt"><span class="item">Yellow onion</span><span class="amt">4 loose / about 2 lb (900g)</span><span class="note">Two into each main</span></span><span class="price">$3.52</span></label>
+<label class="row"><input type="checkbox" value="produce-garlic"><span class="txt"><span class="item">Garlic</span><span class="amt">1 head</span><span class="note">One head covers both mains</span></span><span class="price">$0.90</span></label>
+<label class="row"><input type="checkbox" value="produce-green-cabbage"><span class="txt"><span class="item">Green cabbage</span><span class="amt">1 head / about 3 lb (1.4kg)</span><span class="note">Half into the wot, the rest keeps for weeks</span></span><span class="price">$2.50</span></label>
+<label class="row"><input type="checkbox" value="produce-carrots"><span class="txt"><span class="item">Carrots</span><span class="amt">1 bag / 2 lb (900g)</span><span class="note">Two into the wot, the rest keeps</span></span><span class="price">$2.20</span></label>
+<label class="row"><input type="checkbox" value="produce-fresh-dill"><span class="txt"><span class="item">Fresh dill</span><span class="amt">1 clamshell / about 1 cup chopped</span><span class="note">The week&#x27;s one soft herb, and structural in a gigantes rather than a garnish</span></span><span class="price">$2.50</span></label>
+<label class="row"><input type="checkbox" value="produce-lemon"><span class="txt"><span class="item">Lemon</span><span class="amt">1</span><span class="note">Stirred into the gigantes off the heat</span></span><span class="price">$0.80</span></label>
+<label class="row"><input type="checkbox" value="produce-jalapenos"><span class="txt"><span class="item">Jalapenos</span><span class="amt">2</span><span class="note">Seeds in</span></span><span class="price">$0.98</span></label>
+<label class="row"><input type="checkbox" value="produce-fresh-ginger-root"><span class="txt"><span class="item">Fresh ginger root</span><span class="amt">1 small piece / about 1 oz (25g)</span><span class="note">Sold by weight at $3.97 a lb; take the smallest piece on the pile</span></span><span class="price">$0.99</span></label>
+<p class="sec">Pantry</p>
+<label class="row"><input type="checkbox" value="pantry-large-lima-beans-dried-great-value"><span class="txt"><span class="item">Large lima beans, dried, Great Value</span><span class="amt">1 bag / 32 oz (907g)</span><span class="note">660g at 110g dry a serving; the Walmart stand-in for gigantes beans</span></span><span class="price">$3.88</span></label>
+<label class="row"><input type="checkbox" value="pantry-red-lentils-dried-great-value"><span class="txt"><span class="item">Red lentils, dried, Great Value</span><span class="amt">2 bags / 1 lb (454g) each</span><span class="note">570g at 95g dry a serving, the lean-pulse-over-rice portion</span></span><span class="price">$4.30</span></label>
+<label class="row"><input type="checkbox" value="pantry-brown-rice-great-value"><span class="txt"><span class="item">Brown rice, Great Value</span><span class="amt">1 bag / 2 lb (907g)</span><span class="note">Check pantry - a bag may already be open from last week; if it is, that is $2.50 back</span></span><span class="price">$2.50</span></label>
+<label class="row"><input type="checkbox" value="pantry-rolled-oats-great-value-old-fashioned"><span class="txt"><span class="item">Rolled oats, Great Value old fashioned</span><span class="amt">1 tub / 42 oz (1190g)</span><span class="note">Check pantry - about 890g should still be in the tub, which covers this week&#x27;s 300g</span></span><span class="price">$4.18</span></label>
+<label class="row"><input type="checkbox" value="pantry-crushed-tomatoes"><span class="txt"><span class="item">Crushed tomatoes</span><span class="amt">2 cans / 15 oz (425g) each</span><span class="note">Into the gigantes; canned is correct for anything braised</span></span><span class="price">$2.40</span></label>
+<label class="row"><input type="checkbox" value="pantry-tomato-paste"><span class="txt"><span class="item">Tomato paste</span><span class="amt">2 cans / 6 oz (170g) each</span><span class="note">One fried dark in each main</span></span><span class="price">$1.80</span></label>
+<label class="row"><input type="checkbox" value="pantry-light-brown-sugar-great-value"><span class="txt"><span class="item">Light brown sugar, Great Value</span><span class="amt">1 bag / 32 oz (907g)</span><span class="note">Check pantry - the October tub has plenty left</span></span><span class="price">$1.98</span></label>
+<label class="row"><input type="checkbox" value="pantry-vegetable-oil-great-value"><span class="txt"><span class="item">Vegetable oil, Great Value</span><span class="amt">1 bottle / 48 fl oz (1.4L)</span><span class="note">Check pantry - the bottle is past half, so this may be the week it runs out</span></span><span class="price">$3.74</span></label>
+<p class="sec">Dairy</p>
+<label class="row"><input type="checkbox" value="dairy-plain-greek-yogurt-great-value"><span class="txt"><span class="item">Plain Greek yogurt, Great Value</span><span class="amt">2 tubs / 32 oz (907g) each</span><span class="note">720g into the oat jars, the balance is the daily spoonful with dinner</span></span><span class="price">$6.56</span></label>
+<label class="row"><input type="checkbox" value="dairy-crumbled-feta-frigo"><span class="txt"><span class="item">Crumbled feta, Frigo</span><span class="amt">1 tub / 5 oz (142g)</span><span class="note">About 24g a serving over the gigantes - an accent, not the structure</span></span><span class="price">$3.28</span></label>
+<p class="sec">Spices</p>
+<label class="row"><input type="checkbox" value="spices-no-new-spices-this-week"><span class="txt"><span class="item">No new spices this week</span><span class="amt">-</span><span class="note">The berbere is mixed from owned smoked paprika, cayenne, chili powder, cumin, turmeric, cinnamon and oregano; fenugreek and cardamom are left out rather than bought. Glance at the cayenne jar before leaving - it is the one under constant load</span></span><span class="price">$0.00</span></label>
+<p class="sec">Staples</p>
+<label class="row"><input type="checkbox" value="staples-bananas"><span class="txt"><span class="item">Bananas</span><span class="amt">1 bunch</span></span><span class="price">$1.50</span></label>
+<label class="row"><input type="checkbox" value="staples-bagels"><span class="txt"><span class="item">Bagels</span><span class="amt">1 pack of 6</span><span class="note">These are the week&#x27;s bread, which is why the gigantes goes without pita</span></span><span class="price">$3.00</span></label>
+<label class="row"><input type="checkbox" value="staples-cream-cheese"><span class="txt"><span class="item">Cream cheese</span><span class="amt">1 tub / 8 oz (225g)</span></span><span class="price">$2.50</span></label>
+<label class="row"><input type="checkbox" value="staples-pineapple-juice"><span class="txt"><span class="item">Pineapple juice</span><span class="amt">1 bottle / 46 oz (1.4L)</span></span><span class="price">$3.00</span></label>
+<label class="row"><input type="checkbox" value="staples-cranberry-juice"><span class="txt"><span class="item">Cranberry juice</span><span class="amt">1 bottle / 64 oz (1.9L)</span></span><span class="price">$3.50</span></label>
+<div class="totals">
+<div><span>Recipe ingredients - till</span><span>$49.01</span></div>
+<div><span>Recipe ingredients - recurring</span><span>$36.61</span></div>
+<div><span>Standing staples</span><span>$13.50</span></div>
+<div><span>Combined weekly - till</span><span>$62.51</span></div>
+</div>
+</section>
+<section role="tabpanel" id="panel-breakfast" hidden>
+<h2>Cinnamon Roll Overnight Oats</h2>
+<p class="rmeta"><span>6 servings</span><span>10 min active</span><span>29g protein</span><span>5g fibre</span><span>American</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Rolled oats, 3 cups (300g)</li>
+<li>Plain Greek yogurt, 3 cups (720g)</li>
+<li>Protein powder, 3 scoops (about 90g) - from the bulk tub, not on the grocery list</li>
+<li>Water or milk, 2 cups (480ml)</li>
+<li>Light brown sugar, 1/4 cup packed (50g)</li>
+<li>Ground cinnamon, 1 tbsp</li>
+<li>Salt, 1/2 tsp</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Set out six jars or lidded containers.</li>
+<li>Into each one put 1/2 cup (50g) of rolled oats, 1/2 cup (120g) of Greek yogurt, half a scoop (about 15g) of protein powder, a scant 1/3 cup (80ml) of water or milk, 2 teaspoons of brown sugar, a heaped 1/2 teaspoon of cinnamon and a pinch of salt.</li>
+<li>Stir each jar thoroughly with a spoon until no dry powder is left at the bottom - the protein powder will seize into lumps if it is only shaken.</li>
+<li>Lid them and refrigerate overnight before the first one is eaten.</li>
+</ol>
+<p class="notes">About 29g protein and 5g fibre a serving. Holds all 6 days in the fridge and is eaten cold straight from the jar; give it a stir first, because the oats settle. The mixture thickens over the week, so loosen the later jars with a splash of water. No day-of work at all. Brown sugar and cinnamon are the whole flavouring - this is the breakfast that keeps the expensive-aisle slot free.</p>
+</section>
+<section role="tabpanel" id="panel-lunch" hidden>
+<h2>Gigantes Plaki with Feta</h2>
+<p class="rmeta"><span>6 servings</span><span>35 min active, plus an overnight soak</span><span>27g protein</span><span>20g fibre</span><span>Greek</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Large dried lima beans, 1 1/2 lb (660g), soaked overnight</li>
+<li>Yellow onions, 2 large, diced</li>
+<li>Garlic, 4 cloves, sliced</li>
+<li>Tomato paste, 1 can, 6 oz (170g)</li>
+<li>Crushed tomatoes, 2 cans, 15 oz (425g) each</li>
+<li>Vegetable oil, 1/4 cup (60ml)</li>
+<li>Fresh dill, about 1 cup chopped</li>
+<li>Lemon, 1, juiced</li>
+<li>Crumbled feta, 5 oz (142g)</li>
+<li>Dried oregano, 2 tsp</li>
+<li>Cayenne, 1 tsp, and red pepper flakes, 1 tsp</li>
+<li>Salt and black pepper</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>The night before, cover the lima beans with at least three inches of cold water and leave them to soak on the counter.</li>
+<li>Drain them, put them in a large pot with fresh unsalted water, bring to a boil and simmer 40 to 50 minutes until a bean crushes easily against the side of the pot but the skins are still whole. Drain, keeping a mugful of the cooking liquid.</li>
+<li>While the beans cook, heat the oil in a wide oven-safe pan and fry the onions over medium heat for about 10 minutes until soft and just colouring, then add the garlic, oregano, cayenne and pepper flakes and cook one minute more.</li>
+<li>Add the whole can of tomato paste and fry it, stirring, for 3 to 4 minutes until it darkens from red to brick - that colour change is the whole depth of the dish and it is also what replaces harissa in this kitchen.</li>
+<li>Stir in both cans of crushed tomatoes, the drained beans and about half the mug of bean liquor, season well with salt and pepper, and bring it to a simmer.</li>
+<li>Bake uncovered at 375F (190C) for 50 to 60 minutes, until the top has caught in places and the sauce has pulled away from the sides.</li>
+<li>Off the heat, stir through the lemon juice and half the dill. Let it cool before it goes into containers.</li>
+</ol>
+<p class="notes">About 27g protein and 20g fibre a serving. Holds all 6 days and is better cold or at room temperature than hot, though it takes 2 minutes in the microwave if you want it warm. Day-of step: scatter the feta and the remaining dill over the portion as you eat it rather than stirring them in on prep day - crumbled feta goes chalky and dill goes black by day four. No pita: the standing bagels are the week&#x27;s bread, and dropping it is what lets the beans go to 110g dry a serving.</p>
+</section>
+<section role="tabpanel" id="panel-dinner" hidden>
+<h2>Misir Wot with Cabbage and Rice</h2>
+<p class="rmeta"><span>6 servings</span><span>40 min active</span><span>30g protein</span><span>16g fibre</span><span>Ethiopian</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Red lentils, 1 1/4 lb (570g), rinsed</li>
+<li>Brown rice, 2 cups (360g), cooked separately</li>
+<li>Yellow onions, 2 large, diced very fine</li>
+<li>Garlic, 4 cloves, minced</li>
+<li>Fresh ginger, 1 thumb (about 25g), minced</li>
+<li>Tomato paste, 1 can, 6 oz (170g)</li>
+<li>Green cabbage, half a head (about 1 1/2 lb / 700g), shredded</li>
+<li>Carrots, 2 medium (about 7 oz / 200g), diced small</li>
+<li>Jalapenos, 2, sliced with the seeds in</li>
+<li>Vegetable oil, 1/4 cup (60ml)</li>
+<li>Berbere blend from the cupboard: 2 tbsp smoked paprika, 1 tbsp cayenne, 1 tbsp chili powder, 2 tsp ground cumin, 1 tsp turmeric, 1 tsp cinnamon, 1 tsp dried oregano</li>
+<li>Water, about 6 cups (1.4L)</li>
+<li>Salt</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Put the brown rice and 4 cups (950ml) of water in the rice cooker first and leave it; it is done long before the wot is.</li>
+<li>Cook the diced onions in a dry heavy pot over medium heat for 5 minutes, stirring, until they give up their water and start to stick - this dry start is what gives a wot its body. Then add the oil and keep cooking another 8 to 10 minutes until they are deep gold and collapsing.</li>
+<li>Add the garlic, ginger and the whole berbere blend and stir for a minute until the kitchen smells of it, then add the tomato paste and fry it 2 to 3 minutes until it darkens.</li>
+<li>Tip in the rinsed red lentils and 5 cups (1.2L) of water, bring to a boil, then turn it down and simmer uncovered for 20 minutes, stirring now and then so the lentils do not catch on the bottom.</li>
+<li>Stir in the cabbage, carrot and jalapeno with another cup (240ml) of water and simmer 12 to 15 minutes more, until the lentils have collapsed into a thick sauce and the cabbage is tender with a little bite left.</li>
+<li>Salt it properly - it needs more than it looks like it does - and let it cool before portioning. Store the rice in separate containers.</li>
+</ol>
+<p class="notes">About 30g protein and 16g fibre a serving. Holds all 6 days. Reheat in the microwave for 3 minutes covered, with a splash of water and a stir halfway, and reheat the rice alongside for 2 minutes. The heat is deliberately built high and it will climb over the week as the capsaicin works into the sauce, so the day-six portion will be noticeably hotter than the day-one one; if that is too much, the fix is a bigger spoonful of the dinner Greek yogurt rather than less berbere on prep day. No berbere was bought: the blend above is mixed from spices already in the cupboard, and the fenugreek and cardamom an orthodox berbere would carry are simply left out.</p>
+</section>
+<div class="foot"><a href="../archive.html">Past weeks</a></div>
+</div><script>
+(function () {
+  var KEY = document.body.dataset.week;
+  var tabs = [].slice.call(document.querySelectorAll('nav.tabs button'));
+  var panels = [].slice.call(document.querySelectorAll('section[role=tabpanel]'));
+
+  var nav = document.querySelector('nav.tabs');
+
+  function show(name, fromClick) {
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(t.dataset.tab === name));
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    if (fromClick) {
+      if (history.replaceState) history.replaceState(null, '', '#' + name);
+      // Park the tab bar at the top rather than jumping to the page top —
+      // otherwise every tab switch means scrolling past the header again.
+      nav.scrollIntoView({ block: 'start' });
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.dataset.tab, true); });
+  });
+
+  // --- grocery ticks, remembered per week ---
+  var boxes = [].slice.call(document.querySelectorAll('label.row input'));
+  var counter = document.getElementById('count');
+
+  function store(k, v) {
+    try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }
+    catch (e) { /* private mode: ticks work, they just don't persist */ }
+  }
+  function load(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function tally() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    if (counter) {
+      counter.textContent = n + ' of ' + boxes.length +
+        (n === boxes.length && boxes.length ? ' — done' : ' picked up');
+    }
+  }
+  boxes.forEach(function (b) {
+    var k = 'bory:' + KEY + ':' + b.value;
+    if (load(k) === '1') { b.checked = true; }
+    b.closest('label').classList.toggle('done', b.checked);
+    b.addEventListener('change', function () {
+      b.closest('label').classList.toggle('done', b.checked);
+      store(k, b.checked ? '1' : null);
+      tally();
+    });
+  });
+  tally();
+
+  var reset = document.getElementById('reset');
+  if (reset) reset.addEventListener('click', function () {
+    boxes.forEach(function (b) {
+      b.checked = false;
+      b.closest('label').classList.remove('done');
+      store('bory:' + KEY + ':' + b.value, null);
+    });
+    tally();
+  });
+
+  var initial = (location.hash || '').replace('#', '');
+  show(tabs.some(function (t) { return t.dataset.tab === initial; })
+       ? initial : 'groceries', false);
+})();
+</script></body></html>
