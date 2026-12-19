@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bory">
+<meta name="theme-color" content="#FCFBF9">
+<link rel="apple-touch-icon" href="../icon.png">
+<title>Bory — Week of December 21</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #FCFBF9; color: #1A1A18;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6;
+  font-weight: 400; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 620px; margin: 0 auto; padding: 40px 22px 80px; }
+
+/* ---- header ---- */
+.mast {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 2.4px;
+  color: #8C8880; margin: 0 0 26px;
+}
+h1 {
+  font-size: 30px; font-weight: 500; letter-spacing: -0.4px;
+  line-height: 1.2; margin: 0 0 14px;
+}
+.opening { color: #1A1A18; margin: 0; max-width: 52ch; }
+.meta {
+  font-size: 13px; color: #8C8880; margin: 18px 0 0;
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+.meta b { font-weight: 500; color: #1A1A18; }
+
+details.prep { margin: 26px 0 0; border-top: 1px solid #E6E3DD; }
+details.prep summary {
+  cursor: pointer; list-style: none; padding: 14px 0;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px;
+  color: #8C8880;
+}
+details.prep summary::-webkit-details-marker { display: none; }
+details.prep summary::after { content: " +"; color: #B4B0A8; }
+details.prep[open] summary::after { content: " \2212"; }
+details.prep ol { margin: 0 0 20px; padding-left: 20px; color: #1A1A18; }
+details.prep li { margin-bottom: 8px; }
+
+/* ---- tabs ---- */
+nav.tabs {
+  position: sticky; top: 0; z-index: 10; background: #FCFBF9;
+  display: flex; gap: 2px; margin: 30px 0 0;
+  border-bottom: 1px solid #E6E3DD;
+}
+nav.tabs button {
+  flex: 1; appearance: none; background: none; border: 0;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-family: inherit; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 1.4px; color: #8C8880; cursor: pointer;
+  padding: 15px 2px 12px; min-height: 46px;
+}
+nav.tabs button[aria-selected="true"] {
+  color: #1A1A18; border-bottom-color: #55684F;
+}
+section[role="tabpanel"] { padding-top: 30px; }
+section[hidden] { display: none; }
+
+/* ---- groceries ---- */
+.count {
+  font-size: 12px; color: #8C8880; display: flex;
+  justify-content: space-between; align-items: baseline;
+  padding-bottom: 14px; border-bottom: 1px solid #E6E3DD;
+}
+.count button {
+  appearance: none; background: none; border: 0; padding: 4px 0;
+  font-family: inherit; font-size: 12px; color: #8C8880;
+  cursor: pointer; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: #E6E3DD;
+}
+.count button:hover { color: #1A1A18; }
+.sec {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px;
+  color: #55684F; margin: 32px 0 4px;
+}
+label.row {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 13px 0; border-bottom: 1px solid #E6E3DD; cursor: pointer;
+}
+label.row input {
+  appearance: none; flex: 0 0 auto; width: 19px; height: 19px;
+  margin: 3px 0 0; border: 1.5px solid #B4B0A8; border-radius: 2px;
+  background: transparent; cursor: pointer; position: relative;
+}
+label.row input:checked { background: #55684F; border-color: #55684F; }
+label.row input:checked::after {
+  content: ""; position: absolute; left: 5.5px; top: 1.5px;
+  width: 4px; height: 9px; border: solid #fff;
+  border-width: 0 1.75px 1.75px 0; transform: rotate(45deg);
+}
+.txt { flex: 1 1 auto; min-width: 0; }
+.item { display: block; }
+.amt { display: block; font-size: 13.5px; color: #8C8880; }
+.note { display: block; font-size: 12.5px; color: #B4B0A8; font-style: italic; }
+.price {
+  flex: 0 0 auto; font-size: 13.5px; color: #8C8880;
+  font-variant-numeric: tabular-nums; padding-top: 1px;
+}
+label.row.done .item, label.row.done .amt, label.row.done .price {
+  color: #B4B0A8; text-decoration: line-through;
+  text-decoration-color: #B4B0A8;
+}
+label.row.done .note { opacity: .55; }
+
+.totals { margin-top: 36px; border-top: 1.5px solid #1A1A18; padding-top: 4px; }
+.totals div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid #E6E3DD; font-size: 14px;
+}
+.totals div:last-child { border-bottom: 0; font-weight: 500; color: #1A1A18; }
+.totals span:first-child { color: #8C8880; }
+.totals span:last-child { font-variant-numeric: tabular-nums; }
+.totals div:last-child span { color: #1A1A18; }
+
+/* ---- recipes ---- */
+h2 { font-size: 23px; font-weight: 500; letter-spacing: -0.3px; margin: 0 0 8px; line-height: 1.25; }
+.rmeta {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 1.3px;
+  color: #8C8880; margin: 0 0 30px;
+  display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+h3 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.8px;
+  color: #55684F; font-weight: 400; margin: 34px 0 2px;
+}
+ul.ing { list-style: none; padding: 0; margin: 0; }
+ul.ing li { padding: 10px 0; border-bottom: 1px solid #E6E3DD; }
+ol.method { padding-left: 22px; margin: 8px 0 0; }
+ol.method li { padding: 7px 0; }
+ol.method li::marker { color: #B4B0A8; font-size: 13px; }
+.notes {
+  margin: 30px 0 0; padding: 18px 0 0; border-top: 1px solid #E6E3DD;
+  font-size: 14px; color: #8C8880;
+}
+.notes b { color: #1A1A18; font-weight: 500; }
+.empty { color: #8C8880; font-style: italic; }
+
+/* ---- footer / archive ---- */
+.foot {
+  margin-top: 60px; padding-top: 16px; border-top: 1px solid #E6E3DD;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+}
+.foot a { color: #8C8880; text-decoration: none; border-bottom: 1px solid #E6E3DD; }
+.foot a:hover { color: #1A1A18; }
+.week { padding: 20px 0; border-bottom: 1px solid #E6E3DD; }
+.week a { font-size: 19px; color: #1A1A18; text-decoration: none; font-weight: 500; }
+.week a:hover { color: #55684F; }
+.week p { margin: 5px 0 0; color: #8C8880; font-size: 14.5px; }
+
+@media (max-width: 480px) {
+  .wrap { padding: 30px 17px 70px; }
+  h1 { font-size: 26px; }
+  nav.tabs button { font-size: 10px; letter-spacing: 1px; }
+  .price { font-size: 13px; }
+}
+</style>
+</head><body data-week="2026-12-21"><div class="wrap">
+
+<p class="mast">Meal prep</p>
+<h1>Week of December 21</h1>
+<p class="opening">Three dishes that share nothing but the cold weather: Apple and Cinnamon Bircher Oats, a curried red lentil and carrot soup for lunch, and a pinto and sweet potato chili over quinoa for dinner. The soup is the oldest thing on the eligible list — it has not been cooked since the week of September 28 — and the chili has been waiting since September 14, so this is the longest-gap pair the rotation has offered in weeks. Both mains are dried pulses, which rule 6 allows because the species, the grains and the cuisines are all different: red lentil (Lens culinaris) in an Anglo-Indian stovetop soup with no grain at all, pinto (Phaseolus vulgaris) in a Tex-Mex chili over quinoa, and a Swiss bircher on oats and yogurt at breakfast. Every vegetable in the week is a winter storage crop — sweet potato, carrot, onion, apple — which is why produce comes to $14.63 of the $22.00 cap. The arithmetic: 29g at breakfast, 28g at lunch, 29g at dinner is 87g from the meals, plus the 40g shake and the 19g of Greek yogurt with dinner, for 146g a day against the 140g target. The week lands at $43.23 against the $55 ceiling with $11.77 of margin and nothing cut. The most expensive row is the two tubs of Greek yogurt at $6.56; the most expensive recipe-specific one is the two bags of red lentils at $4.30. No expensive-aisle item, no new spices, no cheese.</p>
+<p class="meta"><span>Protein <b>146g/day</b></span><span>Fibre <b>46g/day</b></span><span>Till <b>$43.23</b></span><span>Recurring <b>$35.31</b></span></p>
+<details class="prep"><summary>Prep order</summary><ol>
+<li>Quinoa into the rice cooker first with 1.5 parts water and leave it alone — it is the only passive cooking in the week and everything else wants the stovetop.</li>
+<li>Oven to 425F (220C) and the sweet potato cubes in on a sheet pan while the quinoa runs; they want about 30 minutes and need turning once.</li>
+<li>Red lentil soup on the back burner next: onion, carrot, ginger and garlic softened, then lentils and water, and it simmers 25 minutes unattended while the chili base goes together on the front burner.</li>
+<li>Chili last on the stovetop, with the roasted sweet potato and the cooked quinoa folded in at the end; blend half the soup with the small blender in two batches while the chili sits.</li>
+<li>Six oat jars assembled cold at the very end, with the apple grated last so it spends the least time in air. Total active time: about 1h40.</li>
+</ol></details>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="groceries" aria-selected="false" aria-controls="panel-groceries">Groceries</button>
+<button role="tab" data-tab="breakfast" aria-selected="false" aria-controls="panel-breakfast">Breakfast</button>
+<button role="tab" data-tab="lunch" aria-selected="false" aria-controls="panel-lunch">Lunch</button>
+<button role="tab" data-tab="dinner" aria-selected="false" aria-controls="panel-dinner">Dinner</button>
+</nav>
+<section role="tabpanel" id="panel-groceries" hidden>
+<div class="count"><span id="count"></span><button id="reset" type="button">Uncheck all</button></div>
+<p class="sec">Produce</p>
+<label class="row"><input type="checkbox" value="produce-sweet-potatoes"><span class="txt"><span class="item">Sweet potatoes</span><span class="amt">1 bag, 3 lb (1.36kg)</span><span class="note">About 2 lb (900g) goes into the chili; the rest keeps for weeks. Newly verified this week at $0.96 a pound, well under the $1.40 the file had been assuming since August.</span></span><span class="price">$2.88</span></label>
+<label class="row"><input type="checkbox" value="produce-yellow-onions"><span class="txt"><span class="item">Yellow onions</span><span class="amt">3 loose</span><span class="note">One into the soup, two into the chili. Loose still beats the 3 lb bag at this count.</span></span><span class="price">$2.64</span></label>
+<label class="row"><input type="checkbox" value="produce-carrots"><span class="txt"><span class="item">Carrots</span><span class="amt">1 bag, 2 lb (908g)</span><span class="note">Nearly the whole bag goes into the soup at 150g a serving.</span></span><span class="price">$2.20</span></label>
+<label class="row"><input type="checkbox" value="produce-fresh-ginger-root"><span class="txt"><span class="item">Fresh ginger root</span><span class="amt">1 piece, about 2 in (5cm)</span><span class="note">All of it into the soup&#x27;s aromatic base.</span></span><span class="price">$0.99</span></label>
+<label class="row"><input type="checkbox" value="produce-jalapenos"><span class="txt"><span class="item">Jalapenos</span><span class="amt">2</span><span class="note">Both into the chili with the seeds in. Thirteenth consecutive week as the fresh heat source.</span></span><span class="price">$0.98</span></label>
+<label class="row"><input type="checkbox" value="produce-garlic"><span class="txt"><span class="item">Garlic</span><span class="amt">1 head</span><span class="note">One head covers both mains.</span></span><span class="price">$0.90</span></label>
+<label class="row"><input type="checkbox" value="produce-gala-apples"><span class="txt"><span class="item">Gala apples</span><span class="amt">1 bag, 3 lb (1.36kg)</span><span class="note">Three apples grated into the oats; no smaller sensible package, so the rest is spare.</span></span><span class="price">$3.24</span></label>
+<label class="row"><input type="checkbox" value="produce-lemon"><span class="txt"><span class="item">Lemon</span><span class="amt">1</span><span class="note">Squeezed over the grated apple on prep day so it does not brown.</span></span><span class="price">$0.80</span></label>
+<p class="sec">Pantry</p>
+<label class="row"><input type="checkbox" value="pantry-red-lentils-dried-great-value"><span class="txt"><span class="item">Red lentils, dried, Great Value</span><span class="amt">2 bags, 1 lb each (454g)</span><span class="note">110g dry a serving, 660g used, 248g spare. The raised portion is deliberate: the soup has no grain and no cheese topping it up, so the lentil carries the whole 28g alone.</span></span><span class="price">$4.30</span></label>
+<label class="row"><input type="checkbox" value="pantry-pinto-beans-dried"><span class="txt"><span class="item">Pinto beans, dried</span><span class="amt">1 bag, 1 lb (454g)</span><span class="note">75g dry a serving uses 450g of the 454g bag almost exactly. The quinoa carries 8g, so the standard portion is enough here.</span></span><span class="price">$1.50</span></label>
+<label class="row"><input type="checkbox" value="pantry-quinoa-great-value-organic-white"><span class="txt"><span class="item">Quinoa, Great Value organic white</span><span class="amt">1 bag, 16 oz (454g)</span><span class="note">60g dry a serving, cooked in the rice cooker.</span></span><span class="price">$3.44</span></label>
+<label class="row"><input type="checkbox" value="pantry-chipotles-in-adobo"><span class="txt"><span class="item">Chipotles in adobo</span><span class="amt">1 can, 7 oz (198g)</span><span class="note">Three peppers plus a spoonful of the adobo into the chili. Not an expensive-aisle item at this price.</span></span><span class="price">$1.50</span></label>
+<label class="row"><input type="checkbox" value="pantry-crushed-tomatoes"><span class="txt"><span class="item">Crushed tomatoes</span><span class="amt">2 cans, 15 oz each (425g)</span><span class="note">Both into the chili. Cooked, so canned is correct.</span></span><span class="price">$2.40</span></label>
+<label class="row"><input type="checkbox" value="pantry-frozen-whole-kernel-corn-great-value"><span class="txt"><span class="item">Frozen whole kernel corn, Great Value</span><span class="amt">1 steamable bag, 12 oz (340g)</span><span class="note">Stirred into the chili at the end. Newly priced this week; fresh corn is out of season.</span></span><span class="price">$0.98</span></label>
+<label class="row"><input type="checkbox" value="pantry-rolled-oats-great-value-old-fashioned"><span class="txt"><span class="item">Rolled oats, Great Value old fashioned</span><span class="amt">1 tub, 42 oz (1.19kg)</span><span class="note">Check pantry. About 590g should be left of the November 30 tub, which covers this week&#x27;s 300g draw; the next genuine buy is around the week of December 28. Priced in full on the till.</span></span><span class="price">$4.18</span></label>
+<label class="row"><input type="checkbox" value="pantry-vegetable-oil-great-value"><span class="txt"><span class="item">Vegetable oil, Great Value</span><span class="amt">1 bottle, 48 fl oz (1.4L)</span><span class="note">Check pantry. About 90ml drawn this week, a light week. The October 16 bottle is past half. Priced in full on the till.</span></span><span class="price">$3.74</span></label>
+<p class="sec">Dairy</p>
+<label class="row"><input type="checkbox" value="dairy-greek-yogurt-plain-great-value"><span class="txt"><span class="item">Greek yogurt, plain, Great Value</span><span class="amt">2 tubs, 32 oz each (907g)</span><span class="note">720g into the six oat jars, the balance is the daily spoonful with dinner. The only dairy line of the week: no cheese, so the $8.00 cheese cap goes entirely unspent.</span></span><span class="price">$6.56</span></label>
+<p class="sec">Spices</p>
+<label class="row"><input type="checkbox" value="spices-nothing-to-buy"><span class="txt"><span class="item">Nothing to buy</span><span class="amt">0 jars</span><span class="note">The week draws curry powder, turmeric, cumin, cayenne, cinnamon, chili powder and smoked paprika from the cupboard, all of them already owned. Glance at the cayenne before leaving — it has been in two of three recipes for eleven weeks running and is the most likely unplanned spend of the shop.</span></span><span class="price">$0.00</span></label>
+<p class="sec">Staples</p>
+<label class="row"><input type="checkbox" value="staples-bananas"><span class="txt"><span class="item">Bananas</span><span class="amt">1 bunch</span></span><span class="price">$1.50</span></label>
+<label class="row"><input type="checkbox" value="staples-bagels"><span class="txt"><span class="item">Bagels</span><span class="amt">1 pack of 6</span></span><span class="price">$3.00</span></label>
+<label class="row"><input type="checkbox" value="staples-cream-cheese"><span class="txt"><span class="item">Cream cheese</span><span class="amt">1 tub, 8 oz (227g)</span></span><span class="price">$2.50</span></label>
+<label class="row"><input type="checkbox" value="staples-pineapple-juice"><span class="txt"><span class="item">Pineapple juice</span><span class="amt">1 bottle, 46 fl oz (1.36L)</span></span><span class="price">$3.00</span></label>
+<label class="row"><input type="checkbox" value="staples-cranberry-juice"><span class="txt"><span class="item">Cranberry juice</span><span class="amt">1 bottle, 64 fl oz (1.89L)</span></span><span class="price">$3.50</span></label>
+<div class="totals">
+<div><span>Recipe ingredients - till</span><span>$43.23</span></div>
+<div><span>Recipe ingredients - recurring</span><span>$35.31</span></div>
+<div><span>Standing staples</span><span>$13.50</span></div>
+<div><span>Combined weekly - till</span><span>$56.73</span></div>
+</div>
+</section>
+<section role="tabpanel" id="panel-breakfast" hidden>
+<h2>Apple and Cinnamon Bircher Oats</h2>
+<p class="rmeta"><span>6 servings</span><span>15 min active</span><span>29g protein</span><span>7g fibre</span><span>Swiss</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Rolled oats, 1 1/2 cups (300g)</li>
+<li>Plain Greek yogurt, 3 cups (720g)</li>
+<li>Protein powder, 3 scoops (about 90g) - from the tub you already have</li>
+<li>Milk or water, about 2 cups (480ml)</li>
+<li>Gala apples, 3 medium (about 450g before grating)</li>
+<li>Lemon, 1</li>
+<li>Ground cinnamon, 2 tsp</li>
+<li>Pinch of salt</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Whisk the protein powder into the Greek yogurt first, in a large bowl, before anything else goes in. Powder stirred into a wet oat mixture clumps and never fully disperses, and the clumps are unpleasant on day four.</li>
+<li>Add the rolled oats, the cinnamon and the pinch of salt, then pour in the milk or water and stir until the mixture is loose enough to fall slowly off a spoon. It will thicken considerably overnight, so err on the wet side now.</li>
+<li>Grate the apples on the coarse side of a box grater, skin on, and squeeze the lemon over them immediately. The lemon is not for flavour so much as to stop the grated apple browning over six days in the fridge.</li>
+<li>Fold the grated apple and its lemon juice through the oat mixture, then divide between six jars or containers with lids.</li>
+<li>Refrigerate overnight before eating the first one. Nothing else needs doing on any morning of the week - this is eaten cold, straight from the jar.</li>
+</ol>
+<p class="notes">About 29g protein and 7g fibre per serving. Holds the full 6 days in the fridge, eaten cold, no reheating. No morning step at all. If the apple does start to brown by day five it is only cosmetic. If the oats are stiffer than you want on a given day, stir in a splash of milk or water.</p>
+</section>
+<section role="tabpanel" id="panel-lunch" hidden>
+<h2>Curried Red Lentil and Carrot Soup</h2>
+<p class="rmeta"><span>6 servings</span><span>35 min active</span><span>28g protein</span><span>17g fibre</span><span>Anglo-Indian</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Red lentils, dried, 3 1/3 cups (660g)</li>
+<li>Carrots, about 2 lb (900g), peeled and diced</li>
+<li>Yellow onion, 1 large, diced</li>
+<li>Fresh ginger, 2 tbsp grated (about 30g)</li>
+<li>Garlic, 4 cloves, minced</li>
+<li>Curry powder, 3 tbsp</li>
+<li>Ground turmeric, 1 tsp</li>
+<li>Ground cumin, 2 tsp</li>
+<li>Cayenne pepper, 1 1/2 tsp - or more</li>
+<li>Vegetable oil, 3 tbsp (45ml)</li>
+<li>Water, about 10 cups (2.4L)</li>
+<li>Salt, about 2 tsp</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Heat the oil in your largest pot over medium heat and soften the diced onion for about 8 minutes, until it is translucent and just beginning to colour at the edges.</li>
+<li>Add the grated ginger and minced garlic and cook for a further minute, then add the curry powder, turmeric, cumin and cayenne and stir them into the oil for 30 to 60 seconds. Toasting the spices in fat rather than adding them to liquid is what gives this soup its depth, and it is the whole reason no jarred paste is needed.</li>
+<li>Add the diced carrot and stir to coat, then add the rinsed red lentils and the water. Bring to a boil, then lower to a steady simmer.</li>
+<li>Simmer uncovered for about 25 minutes, stirring occasionally, until the lentils have completely collapsed and the carrot is soft enough to crush against the side of the pot with a spoon.</li>
+<li>Blend about half the soup smooth with the small blender, working in two or three small batches and letting it cool slightly first, then stir the blended portion back in. Half-blended is the right texture: it thickens the soup without losing the carrot entirely.</li>
+<li>Season with salt, taste for heat and add more cayenne if you want it, then cool and divide between six containers.</li>
+</ol>
+<p class="notes">About 28g protein and 17g fibre per serving. Holds the full 6 days and improves after two. Microwave 3 minutes with a stir halfway, adding a splash of water if it has set too thick - red lentil soup firms up considerably when cold. The flatbread the library lists is dropped this week: at 110g of dry lentil a serving the lentil carries the protein on its own, and the standing bagels cover the bread. The heat will climb over the week as the cayenne settles in, so build to hot rather than maximum on prep day.</p>
+</section>
+<section role="tabpanel" id="panel-dinner" hidden>
+<h2>Pinto and Sweet Potato Chili with Quinoa</h2>
+<p class="rmeta"><span>6 servings</span><span>50 min active</span><span>29g protein</span><span>22g fibre</span><span>Tex-Mex</span></p>
+<h3>Ingredients</h3><ul class="ing">
+<li>Pinto beans, dried, 2 1/4 cups (450g), soaked overnight</li>
+<li>Quinoa, 2 cups (360g) dry</li>
+<li>Sweet potatoes, about 2 lb (900g), peeled and cut into 3/4 in (2cm) cubes</li>
+<li>Crushed tomatoes, 2 cans, 15 oz each (850g total)</li>
+<li>Frozen whole kernel corn, about 2 1/2 cups (340g)</li>
+<li>Yellow onions, 2, diced</li>
+<li>Jalapenos, 2, finely chopped with the seeds in</li>
+<li>Chipotles in adobo, 3 peppers plus 1 tbsp of the sauce, chopped</li>
+<li>Garlic, 4 cloves, minced</li>
+<li>Ground cumin, 1 tbsp</li>
+<li>Chili powder, 1 tbsp</li>
+<li>Smoked paprika, 2 tsp</li>
+<li>Cayenne pepper, 1 tsp</li>
+<li>Vegetable oil, 3 tbsp (45ml)</li>
+<li>Salt, about 2 tsp</li>
+</ul>
+<h3>Method</h3><ol class="method">
+<li>Drain the soaked pinto beans, cover them with fresh water in a pot and simmer for 50 to 60 minutes until tender but still holding their shape. Start this before anything else and leave it be; the rest of the cook happens around it.</li>
+<li>Put the quinoa in the rice cooker with 3 cups (720ml) of water and a pinch of salt and start it. It is the only genuinely passive thing in the week.</li>
+<li>Heat the oven to 425F (220C). Toss the sweet potato cubes with 1 tbsp of the oil and a good pinch of salt, spread them on a sheet pan in one layer and roast for about 30 minutes, turning once halfway. You want browned edges, not steamed cubes, so do not crowd the pan.</li>
+<li>While those run, heat the remaining oil in a wide pot and soften the diced onion for 8 minutes. Add the jalapeno, garlic, chopped chipotles and the adobo sauce, then the cumin, chili powder, smoked paprika and cayenne, and stir them in the fat for a minute until the kitchen smells strongly of toasted spice.</li>
+<li>Add the crushed tomatoes and about 1 cup (240ml) of water, bring to a simmer and cook for 15 minutes to let the sauce thicken and lose its raw tomato edge.</li>
+<li>Fold in the cooked pinto beans, the roasted sweet potato and the frozen corn and simmer a further 5 minutes, just long enough to heat the corn through. Keep the sweet potato folding gentle at this point so the cubes stay cubes.</li>
+<li>Season with salt, then portion the quinoa into six containers and the chili on top of it, keeping the two layers separate rather than stirred together so the quinoa does not turn to paste over six days.</li>
+</ol>
+<p class="notes">About 29g protein and 22g fibre per serving - the quinoa carries 8g of that protein, which is why the pinto stays at the standard 75g dry rather than going to 95g. Holds the full 6 days. Reheat in the microwave for 3 minutes with a stir halfway through, which is also what mixes the quinoa layer into the chili. A spoonful of the daily Greek yogurt stirred in after reheating, not before, cuts the heat and adds the last few grams of protein. Capsaicin intensifies in the fridge, so this will be noticeably hotter by day five than it is on prep day; if you want it hotter still, keep a hot sauce on the side rather than building more in now.</p>
+</section>
+<div class="foot"><a href="../archive.html">Past weeks</a></div>
+</div><script>
+(function () {
+  var KEY = document.body.dataset.week;
+  var tabs = [].slice.call(document.querySelectorAll('nav.tabs button'));
+  var panels = [].slice.call(document.querySelectorAll('section[role=tabpanel]'));
+
+  var nav = document.querySelector('nav.tabs');
+
+  function show(name, fromClick) {
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', String(t.dataset.tab === name));
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    if (fromClick) {
+      if (history.replaceState) history.replaceState(null, '', '#' + name);
+      // Park the tab bar at the top rather than jumping to the page top —
+      // otherwise every tab switch means scrolling past the header again.
+      nav.scrollIntoView({ block: 'start' });
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.dataset.tab, true); });
+  });
+
+  // --- grocery ticks, remembered per week ---
+  var boxes = [].slice.call(document.querySelectorAll('label.row input'));
+  var counter = document.getElementById('count');
+
+  function store(k, v) {
+    try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }
+    catch (e) { /* private mode: ticks work, they just don't persist */ }
+  }
+  function load(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function tally() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    if (counter) {
+      counter.textContent = n + ' of ' + boxes.length +
+        (n === boxes.length && boxes.length ? ' — done' : ' picked up');
+    }
+  }
+  boxes.forEach(function (b) {
+    var k = 'bory:' + KEY + ':' + b.value;
+    if (load(k) === '1') { b.checked = true; }
+    b.closest('label').classList.toggle('done', b.checked);
+    b.addEventListener('change', function () {
+      b.closest('label').classList.toggle('done', b.checked);
+      store(k, b.checked ? '1' : null);
+      tally();
+    });
+  });
+  tally();
+
+  var reset = document.getElementById('reset');
+  if (reset) reset.addEventListener('click', function () {
+    boxes.forEach(function (b) {
+      b.checked = false;
+      b.closest('label').classList.remove('done');
+      store('bory:' + KEY + ':' + b.value, null);
+    });
+    tally();
+  });
+
+  var initial = (location.hash || '').replace('#', '');
+  show(tabs.some(function (t) { return t.dataset.tab === initial; })
+       ? initial : 'groceries', false);
+})();
+</script></body></html>
